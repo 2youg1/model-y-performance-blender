@@ -11,4 +11,4 @@
 
 四张均由 Cycles 直接渲染。宽银幕封面保留较早的构图，影片使用完整的 16∶9 视场。另保留[早期摄影棚试片](Quicksilver.png)。
 
-[Material](Material/) 收录了清漆与铝片的开发试片，详见[材质说明](../Technical/README.md)。
+[Frames](Frames/) 按 Blender 帧号保存成片的 1920 × 1080 实渲选帧，方便对比合成、调色和编码前后的效果。[Material](Material/) 是清漆与铝片的开发试片，详见[材质说明](../Technical/README.md)。
