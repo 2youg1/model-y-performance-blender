@@ -23,3 +23,20 @@ git clone https://github.com/2youg1/model-y-performance-blender.git
 cd model-y-performance-blender
 git lfs pull
 ```
+
+## 三个练习
+
+1. **看一条线，再看整块面。** 下载[离线曲面检查器](Surface_Inspector.html)，用浏览器打开。选正侧面与「腰线对比」，先把描边拖粗，再缩到 2 px 看中心。切到「黑白条纹」，拖动相位，看亮带在哪里突然变窄。可对照[尾部截面](Technical/Comparisons/04_Curvature.png)。
+2. **分开看高光和金属颗粒。** 在车漆工程里切换清漆实体网格与放大显示，回到整车调整 `QUICKSILVER / Film controls`。固定机位只移动灯带，观察反光的轮廓与内部亮点怎样变化。[清漆对比图](Technical/Comparisons/06_OrangePeel.png)给出同一块样片的三种做法。
+3. **用同一辆车练习灯光与运镜。** 整车的场景 01 有 26 台静帧相机，场景 02 是 24 fps、9 个镜头的 34 秒动画，场景 03 用反射条纹复查车身。三个场景共享网格。选中 `MODEL Y  |  Master`，在自定义属性中试调前轮转向、前排滑轨、后排扶手和车灯。
+
+## 拆开看
+
+| 内容 | 入口 |
+|---|---|
+| 整车构建与曲面 | [构建脚本](Source/build.py) · [车身](Source/body.py) · [车门](Source/doors.py) · [车窗](Source/fenestration.py) |
+| 轮胎与浅灰内饰 | [胎体](Source/pneumatic.py) · [轮组](Source/rolling.py) · [座舱](Source/cabin.py) · [座椅](Source/upholstery.py) |
+| 金属漆与光学 | [分层着色器](Source/coating.py) · [微观样件](Source/paintlab.py) · [材料计算](Source/Optics/) |
+| 运镜与检查 | [机位](Source/Cinema/dolly.py) · [灯光](Source/Cinema/reel.py) · [构建和出片](Tools/README.md) · [技术记录与来源](Technical/README.md) |
+
+网格共有 1,888 个物体，应用修改器后约 1,223 万面。车身来自公开尺寸与图像的参数化重建。漆面、玻璃和座椅是材质实验，缺少对应实车的原厂 CAD、光谱与显微测量，不能据此判断原车制造公差或涂料配方。

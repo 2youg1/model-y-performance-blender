@@ -1,0 +1,144 @@
+{
+  "file": "Model_Y_Performance.blend",
+  "blender": "4.5.11 LTS",
+  "mesh_objects": 1888,
+  "base": {
+    "vertices": 8896520,
+    "faces": 8475884,
+    "closed_components": 1229,
+    "triangles": 130706,
+    "quads": 8320708,
+    "zero_area": 0,
+    "loose_edges": 0,
+    "edges_with_more_than_two_faces": 0
+  },
+  "evaluated": {
+    "vertices": 12530502,
+    "faces": 12225920,
+    "closed_components": 1643,
+    "triangles": 224128,
+    "quads": 11976372,
+    "zero_area": 0,
+    "loose_edges": 0,
+    "edges_with_more_than_two_faces": 0
+  },
+  "envelope_mm": [
+    4795.755,
+    2128.991,
+    1610.975
+  ],
+  "without_mirrors_mm": [
+    4795.755,
+    1920.0,
+    1610.975
+  ],
+  "packed_images": [
+    "01   /   Platinum    ·    Studio  /  angular silk",
+    "03   /   Reflection stripes  /  angular silk",
+    "Cinema   /   Floating silks",
+    "Composite   /   2×2 twill   •   CHA",
+    "overcast_industrial_courtyard_4k.hdr",
+    "Park.png",
+    "QS    /    Angular scattering   •   RGB Φ",
+    "QS    /    Fine   /   0.1 – 0.3 mm",
+    "QS    /    Long   /   3 – 30 mm",
+    "QS    /    Medium   /   0.3 – 3 mm",
+    "Rear.png",
+    "Trim   /   Emboss   •   HRC",
+    "Trim   /   Fibre   •   HRC",
+    "Trim   /   Stipple   •   HRC"
+  ],
+  "wheel_tests": [
+    {
+      "distance_m": 0.0,
+      "angle_deg": 0.0,
+      "min_z_mm": [
+        0.025,
+        0.025,
+        0.02179,
+        0.02179
+      ],
+      "contact_vertices": [
+        10857,
+        10857,
+        12159,
+        12159
+      ]
+    },
+    {
+      "distance_m": 0.237,
+      "angle_deg": -20.0,
+      "min_z_mm": [
+        0.02509,
+        0.02511,
+        0.02191,
+        0.02183
+      ],
+      "contact_vertices": [
+        10825,
+        10827,
+        12176,
+        12016
+      ]
+    },
+    {
+      "distance_m": 1.0,
+      "angle_deg": 18.0,
+      "min_z_mm": [
+        0.02509,
+        0.02513,
+        0.02181,
+        0.02185
+      ],
+      "contact_vertices": [
+        10658,
+        10927,
+        12023,
+        12292
+      ]
+    },
+    {
+      "distance_m": 2.4,
+      "angle_deg": 24.0,
+      "min_z_mm": [
+        0.02503,
+        0.02515,
+        0.02179,
+        0.02183
+      ],
+      "contact_vertices": [
+        11232,
+        10499,
+        12442,
+        11812
+      ]
+    },
+    {
+      "distance_m": 84.33,
+      "angle_deg": 0.0,
+      "min_z_mm": [
+        0.02504,
+        0.02515,
+        0.02181,
+        0.02182
+      ],
+      "contact_vertices": [
+        10843,
+        11331,
+        12094,
+        12693
+      ]
+    }
+  ],
+  "rear_armrest_positions": [
+    0.0,
+    0.17,
+    0.32,
+    0.47,
+    0.68,
+    0.82,
+    1.0
+  ],
+  "rear_armrest_intersections": [],
+  "errors": []
+}

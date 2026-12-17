@@ -1,0 +1,10 @@
+# CPython 3.11 on Linux x86_64
+bpy==4.5.11
+numpy==1.26.4
+scipy==1.17.1
+shapely==2.1.2
+Pillow==13.0.0
+opencv-python-headless==4.10.0.84
+OpenEXR==3.5.5
+colour-science==0.4.6
+xlrd==2.0.2
