@@ -6,6 +6,8 @@
 
 ![快银 Model Y Performance 前侧整车，Cycles 第 798 帧](Gallery/Covers/01_Quicksilver.png)
 
+[四张独立渲染与采样参数](Gallery/README.md) · [后侧整车](Gallery/Covers/02_Afterglow.png) · [前轮](Gallery/Covers/03_Arachnid.png) · [浅灰内饰](Gallery/Covers/04_Upholstery.png)
+
 这个练习从车门上的一道高光开始。沿腰线移动一条棚灯，能看到高光如何越过门缝、绕过后轮眉，再收进尾门。整车工程用来检查这样的曲面过渡，毫米制车漆实验则把同一个问题放大到清漆和铝片的尺度。
 
 ## 下载并打开
