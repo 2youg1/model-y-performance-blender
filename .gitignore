@@ -1,0 +1,32 @@
+# Generated layers, footage and diagnostics. Keep the named handoff files.
+Output/
+Lab/
+_work/
+FrameCache/
+__pycache__/
+Technical/Relief/Raw/
+*.py[cod]
+*.blend[0-9]*
+*.blend@
+*.autosave
+*.log
+*.tmp
+*.part
+.DS_Store
+
+# Downloadable Blender projects, local renders and research-only inputs
+*.zip
+*.exr
+*.npz
+*.bak
+*.bundle
+/Film/Quicksilver_Master.mp4
+/References/
+/Technical/Comparisons/01*
+/Technical/Comparisons/02*
+/Technical/Comparisons/03*
+/Technical/Comparisons/08*
+/Technical/Comparisons/09*
+.venv/
+.env
+.env.*
