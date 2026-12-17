@@ -4,7 +4,7 @@
 
 > **仅供非商用建模学习。** 这是独立制作的非官方练习项目。Tesla 品牌、标识及原厂设计的相关版权与知识产权归 Tesla, Inc. 所有。项目未经 Tesla 授权或认可。代码沿用 AGPL-3.0，第三方素材适用各自的许可。详见[使用范围](NOTICE.md)。
 
-![快银 Model Y Performance 前侧整车，Cycles 第 798 帧](Gallery/Quicksilver.png)
+![快银 Model Y Performance 前侧整车，Cycles 第 798 帧](Gallery/Covers/01_Quicksilver.png)
 
 这个练习从车门上的一道高光开始。沿腰线移动一条棚灯，能看到高光如何越过门缝、绕过后轮眉，再收进尾门。整车工程用来检查这样的曲面过渡，毫米制车漆实验则把同一个问题放大到清漆和铝片的尺度。
 
