@@ -7,9 +7,9 @@ def font(s,kind=''):
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+kind+'.ttf',s)
 def make(folder,where):
     bg='#101215';silver='#f2f5f9';note='#a6b6c7'
-    w=640;h=268;gap=20;pad=52
+    w=640;h=360;gap=20;pad=52
     iw=2*pad+3*w+2*gap
-    doc=Image.new('RGB',(iw,1196),bg)
+    doc=Image.new('RGB',(iw,1472),bg)
     pen=ImageDraw.Draw(doc)
     def text(x,y,title,sz,ink=silver,kind='',side='ls'):
         pen.text((x,y),title,font=font(sz,kind),fill=ink,anchor=side)

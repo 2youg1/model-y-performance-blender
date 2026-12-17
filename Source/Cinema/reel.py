@@ -101,7 +101,7 @@ def make_film(still):
     sc.collection.children.link(G.group)
     G.group.color_tag='COLOR_05'
     sc.frame_start=1;sc.frame_end=816
-    sc.render.resolution_x=1920;sc.render.resolution_y=804
+    sc.render.resolution_x=1920;sc.render.resolution_y=1080
     sc.render.fps=24;sc.render.fps_base=1.
     sc.render.filepath='//Output/Frames/Y_'
     sc.render.image_settings.compression=18

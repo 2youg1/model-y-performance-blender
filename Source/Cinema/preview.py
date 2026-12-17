@@ -170,4 +170,4 @@ if __name__=='__main__':
     ap.add_argument('--first',type=int,default=1);ap.add_argument('--last',type=int,default=816)
     ap.add_argument('--width',type=int,help='Optional downsize only. Default is the original pixel grid.')
     args=ap.parse_args()
-    render(args.cache,args.out,args.audio,args.first,args.last,None if not args.width else (args.width,round(args.width*804/1920/2)*2),args.dump)
+    render(args.cache,args.out,args.audio,args.first,args.last,None if not args.width else (args.width,round(args.width*9/32)*2),args.dump)

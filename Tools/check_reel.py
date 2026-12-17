@@ -32,7 +32,7 @@ def open_checked(name,n):
 def track(sc):
     assert sc.name.startswith('02 ') and sc.render.fps/sc.render.fps_base==24
     assert (sc.frame_start,sc.frame_end,sc.frame_step)==(1,816,1)
-    assert (sc.render.resolution_x,sc.render.resolution_y,sc.render.resolution_percentage)==(1920,804,100)
+    assert (sc.render.resolution_x,sc.render.resolution_y,sc.render.resolution_percentage)==(1920,1080,100)
     assert sorted(m.frame for m in sc.timeline_markers)==[s.first for s in shots]
     trajectory=[]
     for s in shots:
@@ -55,7 +55,7 @@ def track(sc):
             assert c.dof.use_dof and abs(c.lens-l)<.001 and abs(c.dof.aperture_fstop-f)<.001,i
             assert abs(c.dof.focus_distance-d)<.0001 and c.clip_start<d<c.clip_end,i
             assert np.linalg.norm(delta)<.01 and abs(px)<.01,(i,px)
-            cutoff=c.clip_start*1000*np.sqrt(1.+(c.sensor_width/(2*c.lens))**2*(1.+(804/1920)**2))
+            cutoff=c.clip_start*1000*np.sqrt(1.+(c.sensor_width/(2*c.lens))**2*(1.+(1080/1920)**2))
             trajectory.append((i,origin,cutoff))
             deviations.append([np.linalg.norm(delta),px])
         print(s.id,s.first,s.last,'max mm, px at focus',np.max(deviations,axis=0).round(6),flush=True)
@@ -97,6 +97,29 @@ def clearance(scene,path):
     assert best[0]>aperture,(best,aperture)
     print('Camera clearance mm, object, frame',best,'max near corner radius mm',round(aperture,3))
 
+def backdrop(scene):
+    """Check the perimeter of the expanded gate against the actual studio backdrop."""
+    o=next(o for o in scene.objects if o.name.startswith("Studio  /  seamless sweep Pavilion"))
+    assert not o.hide_render and o.visible_camera
+    mesh=o.data
+    wall=BVHTree.FromPolygons([o.matrix_world@v.co for v in mesh.vertices],
+        [tuple(p.vertices) for p in mesh.polygons])
+    total=0
+    for k in range(1,817):
+        scene.frame_set(k)
+        camera=scene.camera
+        p=camera.matrix_world.translation
+        r=camera.matrix_world.to_3x3()
+        corners=camera.data.view_frame(scene=scene)
+        for i,a in enumerate(corners):
+            b=corners[(i+1)%4]
+            for j in range(32):
+                direction=r@a.lerp(b,j/32.)
+                hit=wall.ray_cast(p,direction.normalized(),camera.data.clip_end)
+                assert hit[0] is not None,(k,i,j)
+                total+=1
+    print('All perimeter ray tests hit the studio sweep:',total)
+
 if __name__=='__main__':
     open_checked('Paint_Lab',2)
     scene=open_checked('Model_Y_Performance',3)
@@ -105,4 +128,5 @@ if __name__=='__main__':
     drivers=[(o.name,f) for o in ids if o.animation_data for f in o.animation_data.drivers]
     assert not [(n,f.data_path) for n,f in drivers if not f.driver.is_valid]
     clearance(scene,path)
+    backdrop(scene)
     print('Checked',len(shots),'shots,',len(path),'frames,',len(drivers),'drivers')

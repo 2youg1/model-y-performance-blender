@@ -1,4 +1,4 @@
-"""Render the 142 camera anchors, with accurate metric Z in EXR files.
+"""Render the shot-specific camera anchors, with accurate metric Z in EXR files.
 Requires bpy 4.5. The project is never resaved. Cached pairs are skipped.
 For the full resolution master render the original .blend animation directly.
 """
@@ -6,17 +6,23 @@ from pathlib import Path
 import sys,argparse
 from dolly import shots
 import numpy as np
+# Maximum distance between Cycles samples, in 24 fps timecode.
+# A stride of 2 means one photographed time step and one interpolated time step.
+STRIDES={'01':3,'02':5,'03':2,'04':2,'05A':2,'05B':2,'06':3,'07':5,'08':4}
+# Additional exact exposures for timing, close occlusions, and gallery stills.
+EXTRA={'01':[14,20,24,41], '02':[156], '03':[268,*range(299,307)], '04':[360],
+       '05A':[436], '05B':[492], '06':[568], '07':[669], '08':[767,798,806]}
 def plan():
     nodes={}
-    for s,count in zip(shots,[12,14,15,14,7,20,17,13,11]):
-        t=np.linspace(0.,1.,count+1)
-        if s.id in ['05B','06']:t+=.061*np.sin(2.*np.pi*t)
-        if s.id=='06':t-=.075*np.sin(np.pi*t)
-        k=np.rint(s.first+(s.last-s.first-s.timing[-1])*t).astype(int)
-        if s.id=='01':k=np.unique(np.r_[k,14,20,24])
-        if s.id=='03':k=np.unique(np.r_[k,300:306])
-        if s.id=='08':k=np.unique(np.r_[k,s.last])
-        nodes[s.id]=k.tolist()
+    for shot in shots:
+        stride=STRIDES[shot.id]
+        frames=set(range(shot.first,shot.last+1,stride))
+        frames.update(EXTRA[shot.id])
+        frames.add(shot.last)
+        seq=sorted(frames)
+        assert seq[0]==shot.first and seq[-1]==shot.last
+        assert max(np.diff(seq))<=stride
+        nodes[shot.id]=seq
     return nodes
 def capture(src,folder,keys,W,N):
     import bpy
@@ -28,7 +34,7 @@ def capture(src,folder,keys,W,N):
         z=folder/f'{k}.exr'
         if not (rgb.exists() and z.exists()):return False
         with Image.open(rgb) as im:
-            if im.size != (W,round(W*804/1920)):
+            if im.size != (W,2*round(W*9/32)):
                 raise ValueError(f"Different render size at {rgb}. Choose a new cache.")
             im.verify()
         return True
@@ -42,7 +48,7 @@ def capture(src,folder,keys,W,N):
     sc.cycles.pixel_filter_type='BLACKMAN_HARRIS'
     sc.cycles.filter_width=1.25
     sc.cycles.use_animated_seed=False
-    sc.render.resolution_x=W;sc.render.resolution_y=round(W*804/1920);sc.render.resolution_percentage=100
+    sc.render.resolution_x=W;sc.render.resolution_y=2*round(W*9/32);sc.render.resolution_percentage=100
     sc.cycles.samples=N;sc.cycles.use_adaptive_sampling=False;sc.cycles.use_auto_tile=False
     sc.cycles.max_bounces=9;sc.cycles.glossy_bounces=3;sc.cycles.transmission_bounces=8
     sc.cycles.diffuse_bounces=1;sc.cycles.sample_clamp_indirect=5.82

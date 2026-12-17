@@ -12,7 +12,7 @@
 
 | 工程 | 建议从这里开始 |
 |---|---|
-| [整车工程 · 334 MB](Model_Y_Performance.blend) | 在 Blender 4.5 LTS 中打开，第 798 帧按 F12 渲染。1 单位为 1 米。 |
+| [整车工程 · 334 MB](Model_Y_Performance.blend) | 在 Blender 4.5 LTS 中打开，第 798 帧按 F12 渲染。工程按 16∶9 输出，上方封面是同机位的宽银幕构图。1 单位为 1 米。 |
 | [车漆实验 · 160 MB](Paint_Lab.blend) | 场景 01 观察清漆表面，02 观察底色树脂中 6,893 枚铝片的朝向。1 单位为 1 毫米。 |
 
 两个工程的贴图已打包。点击文件页面的下载按钮获取原件，或安装 [Git LFS](https://git-lfs.com/) 后克隆。下载后可用 [SHA256SUMS](SHA256SUMS) 核对工程。如果拿到的文件只有一百多字节，请在克隆目录运行 `git lfs pull`。
